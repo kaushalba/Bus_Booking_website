@@ -1,0 +1,266 @@
+.search-results-page {
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+    min-height: 80vh;
+}
+
+.search-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.search-header h1 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.search-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--white);
+    padding: 0.75rem 1.5rem;
+    border-radius: 2rem;
+    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+    color: var(--text-light);
+    border: 1px solid #e2e8f0;
+}
+
+.search-summary .arrow {
+    color: var(--secondary);
+}
+
+.search-summary .date {
+    color: var(--primary);
+    border-left: 1px solid #cbd5e1;
+    padding-left: 1rem;
+    margin-left: 0.5rem;
+}
+
+/* Results Grid */
+.results-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.result-card {
+    display: flex;
+    background: var(--white);
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.result-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--secondary);
+}
+
+.result-card-left {
+    flex: 1;
+    padding: 1.5rem;
+    border-right: 1px dashed #e2e8f0;
+}
+
+.bus-company {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.bus-company h3 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 1.2rem;
+}
+
+.bus-type {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    background: #f1f5f9;
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.bus-type.ac {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.bus-type.luxury {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.bus-route-time {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.time-point {
+    display: flex;
+    flex-direction: column;
+}
+
+.time-point .time {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.time-point .city {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    text-transform: capitalize;
+}
+
+.duration-line {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 2rem;
+}
+
+.duration-line .duration {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 0.25rem;
+}
+
+.duration-line .line {
+    width: 100%;
+    height: 2px;
+    background: #cbd5e1;
+    position: relative;
+}
+
+.duration-line .line::before,
+.duration-line .line::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    top: -2px;
+}
+
+.duration-line .line::before {
+    left: 0;
+}
+
+.duration-line .line::after {
+    right: 0;
+}
+
+.result-card-right {
+    width: 200px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
+}
+
+.price-tag {
+    margin-bottom: 0.5rem;
+}
+
+.price-tag .currency {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-right: 0.25rem;
+}
+
+.price-tag .amount {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--secondary);
+}
+
+.seats-info {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+}
+
+.book-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-weight: 600;
+}
+
+.no-results {
+    text-align: center;
+    padding: 4rem;
+    background: var(--white);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.no-results .icon {
+    font-size: 3rem;
+    color: #cbd5e1;
+    margin-bottom: 1rem;
+}
+
+.loading-container {
+    text-align: center;
+    padding: 4rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid var(--secondary);
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .result-card {
+        flex-direction: column;
+    }
+
+    .result-card-left {
+        border-right: none;
+        border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .result-card-right {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem 1.5rem;
+    }
+
+    .book-btn {
+        width: auto;
+        padding: 0.5rem 1.5rem;
+    }
+}

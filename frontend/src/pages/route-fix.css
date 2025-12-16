@@ -1,0 +1,32 @@
+﻿.route-details {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.route-info {
+    flex: 1;
+}
+
+.route-info h4 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--secondary);
+    color: var(--secondary);
+    background: transparent;
+    padding: 0.6rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: var(--transition);
+    white-space: nowrap;
+    align-self: flex-start;
+}
