@@ -27,8 +27,11 @@ const Navbar = () => {
                     {user ? (
                         <>
                             <span className="nav-user">Hi, {user.name}</span>
-                            {(user.role === 'bus_owner' || user.role === 'admin') && (
+                            {(user.role === 'bus_owner') && (
                                 <Link to="/dashboard" className="nav-link">Dashboard</Link>
+                            )}
+                            {(user.role === 'admin') && (
+                                <Link to="/admin" className="nav-link">Admin</Link>
                             )}
                             <button onClick={logout} className="btn btn-outline btn-sm">Logout</button>
                         </>
