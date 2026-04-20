@@ -6,6 +6,8 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import AdminDashboard from './pages/AdminDashboard';
+
 import BusOwnerDashboard from './pages/BusOwnerDashboard';
 import SearchResults from './pages/SearchResults';
 import BookingPage from './pages/BookingPage';
@@ -26,6 +28,7 @@ function App() {
               <Route path="/routes" element={<RoutesDirectory />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/dashboard" element={<BusOwnerDashboard />} />
               <Route path="/search" element={<SearchResults />} />
               <Route path="/book/:busId" element={<BookingPage />} />

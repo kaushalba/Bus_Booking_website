@@ -1,16 +1,11 @@
 const Bus = require('../models/Bus');
 const fs = require('fs');
 
-// ... (other functions)
-
-
 // @route   POST /api/buses
 // @access  Private (Bus Owner only)
 const addBus = async (req, res) => {
     try {
         const { busName, busNumber, busType, capacity, from, to, departureTime, arrivalTime, price, amenities, seatLayout } = req.body;
-
-
 
         let seats = [];
         let finalCapacity = capacity;
@@ -238,10 +233,50 @@ const bookSeats = async (req, res) => {
     }
 };
 
+// @desc    Get bookings for a specific bus (Owner only)
+// @route   GET /api/buses/:id/bookings
+// @access  Private (Bus Owner)
+const getBusBookings = async (req, res) => {
+    try {
+        const { date } = req.query; // Optional date filter YYYY-MM-DD
+        const bus = await Bus.findById(req.params.id);
+
+        if (!bus) {
+            return res.status(404).json({ message: 'Bus not found' });
+        }
+
+        // Verify ownership
+        if (bus.owner.toString() !== req.user.id && req.user.role !== 'admin') {
+            return res.status(403).json({ message: 'Not authorized to view bookings for this bus' });
+        }
+
+        const Booking = require('../models/Booking');
+
+        let query = { bus: req.params.id, status: 'confirmed' };
+        if (date) {
+            query.journeyDate = date;
+        }
+
+        const bookings = await Booking.find(query)
+            .populate('user', 'name email phone')
+            .sort({ journeyDate: -1, bookingDate: -1 });
+
+        res.json({
+            success: true,
+            count: bookings.length,
+            bookings
+        });
+    } catch (error) {
+        console.error("Error fetching bookings:", error);
+        res.status(500).json({ message: 'Server Error', error: error.message });
+    }
+};
+
 module.exports = {
     addBus,
     getBuses,
     getMyBuses,
     getBusById,
-    bookSeats
+    bookSeats,
+    getBusBookings
 };

@@ -18,6 +18,7 @@ const busRoutes = require('./routes/busRoutes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/buses', busRoutes);
+app.use('/api/users', require('./routes/userRoutes'));
 
 // Basic Route
 app.get('/', (req, res) => {

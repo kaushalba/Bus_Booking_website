@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../context/AuthContext';
-import { FaBus, FaPlus, FaMapMarkerAlt, FaClock, FaMoneyBillWave, FaTrash } from 'react-icons/fa';
+import { FaBus, FaPlus, FaMapMarkerAlt, FaClock, FaMoneyBillWave, FaTrash, FaList, FaUser, FaTimes } from 'react-icons/fa';
 import './BusOwnerDashboard.css';
 
 const BusOwnerDashboard = () => {
@@ -10,6 +10,12 @@ const BusOwnerDashboard = () => {
     const [showAddForm, setShowAddForm] = useState(false);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+
+    // Booking View State
+    const [selectedBusBookings, setSelectedBusBookings] = useState(null);
+    const [bookingLoading, setBookingLoading] = useState(false);
+    const [showBookingModal, setShowBookingModal] = useState(false);
+    const [bookingDateFilter, setBookingDateFilter] = useState('');
 
     const [busDetails, setBusDetails] = useState({
         busName: '',
@@ -112,6 +118,35 @@ const BusOwnerDashboard = () => {
             setError(errorMsg);
             setLoading(false);
         }
+    };
+
+    const fetchBookings = async (busId, date = '') => {
+        setBookingLoading(true);
+        try {
+            const token = localStorage.getItem('token');
+            const config = {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            };
+            let url = `http://localhost:5000/api/buses/${busId}/bookings`;
+            if (date) url += `?date=${date}`;
+
+            const res = await axios.get(url, config);
+            setSelectedBusBookings({ busId, data: res.data.bookings });
+            setShowBookingModal(true);
+        } catch (err) {
+            console.error(err);
+            alert('Failed to fetch bookings');
+        } finally {
+            setBookingLoading(false);
+        }
+    };
+
+    const closeBookingModal = () => {
+        setShowBookingModal(false);
+        setSelectedBusBookings(null);
+        setBookingDateFilter('');
     };
 
     const handleBusDetailChange = (e) => {
@@ -360,11 +395,104 @@ const BusOwnerDashboard = () => {
                                     <span><FaBus /> {bus.capacity} Seats</span>
                                     <span className="price"><FaMoneyBillWave /> LKR {bus.price}</span>
                                 </div>
+                                <div className="bus-actions" style={{ padding: '0 1rem 1rem' }}>
+                                    <button
+                                        className="btn btn-outline btn-block btn-sm"
+                                        onClick={() => fetchBookings(bus._id)}
+                                    >
+                                        <FaList /> View Bookings
+                                    </button>
+                                </div>
                             </div>
                         ))}
                     </div>
                 )}
             </div>
+
+            {/* Bookings Modal */}
+            {showBookingModal && (
+                <div className="modal-overlay">
+                    <div className="modal-content booking-modal">
+                        <div className="modal-header">
+                            <h2>Passenger Manifest</h2>
+                            <button className="close-btn" onClick={closeBookingModal}><FaTimes /></button>
+                        </div>
+                        <div className="modal-body">
+                            <div className="filter-bar">
+                                <input
+                                    type="date"
+                                    value={bookingDateFilter}
+                                    onChange={(e) => {
+                                        setBookingDateFilter(e.target.value);
+                                        if (selectedBusBookings) fetchBookings(selectedBusBookings.busId, e.target.value);
+                                    }}
+                                    className="date-filter"
+                                />
+                                <button
+                                    className="btn btn-sm btn-outline"
+                                    onClick={() => {
+                                        setBookingDateFilter('');
+                                        if (selectedBusBookings) fetchBookings(selectedBusBookings.busId, '');
+                                    }}
+                                >
+                                    Clear Filter
+                                </button>
+                            </div>
+
+                            {bookingLoading ? (
+                                <p>Loading bookings...</p>
+                            ) : (
+                                <>
+                                    {!selectedBusBookings?.data || selectedBusBookings.data.length === 0 ? (
+                                        <p className="no-data">No bookings found for this criterion.</p>
+                                    ) : (
+                                        <div className="table-responsive">
+                                            <table className="bookings-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Passenger</th>
+                                                        <th>Contact</th>
+                                                        <th>Journey Date</th>
+                                                        <th>Seats</th>
+                                                        <th>Total</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {selectedBusBookings.data.map(booking => (
+                                                        <tr key={booking._id}>
+                                                            <td>
+                                                                <div className="passenger-info">
+                                                                    <FaUser className="user-icon" />
+                                                                    <span>{booking.user?.name || 'Unknown'}</span>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <div className="contact-info">
+                                                                    <small>{booking.user?.email}</small><br />
+                                                                    <small>{booking.user?.phone}</small>
+                                                                </div>
+                                                            </td>
+                                                            <td>{booking.journeyDate}</td>
+                                                            <td>
+                                                                <span className="seat-badge">{booking.seatNumbers.join(', ')}</span>
+                                                            </td>
+                                                            <td>LKR {booking.totalPrice}</td>
+                                                            <td>
+                                                                <span className={`status-badge ${booking.status}`}>{booking.status}</span>
+                                                            </td>
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    )}
+                                </>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

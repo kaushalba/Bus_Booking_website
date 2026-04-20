@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { addBus, getBuses, getMyBuses, getBusById, bookSeats } = require('../controllers/busController');
+const { addBus, getBuses, getMyBuses, getBusById, bookSeats, getBusBookings } = require('../controllers/busController');
 const { protect, authorize } = require('../middleware/authMiddleware');
 
 // Public route to search buses
@@ -15,5 +15,8 @@ router.get('/:id', getBusById);
 
 // Protected route for booking (Passenger)
 router.post('/:id/book', protect, bookSeats);
+
+// Protected route for viewing bookings (Bus Owner)
+router.get('/:id/bookings', protect, authorize('bus_owner', 'admin'), getBusBookings);
 
 module.exports = router;
